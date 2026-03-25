@@ -10,13 +10,15 @@
 import os
 from google import genai
 
+os.environ["GEMINI_API_KEY"] = "API_KEY"
+
 def initialize_gemini_client():
     """
     Initializes Gemini API client using API key.
     """
     try:
-        # Set API key (Direct method for reliability in Colab)
-        api_key = "api_key"
+        # Set API key 
+        api_key = os.getenv("GEMINI_API_KEY")
 
         if not api_key:
             raise ValueError("API key not found. Set GEMINI_API_KEY.")
@@ -38,13 +40,6 @@ def initialize_gemini_client():
 def query_gemini_ai(client, user_prompt):
     """
     Sends a prompt to Gemini API and returns the response.
-
-    Parameters:
-        client: Initialized Gemini client
-        user_prompt (str): User input prompt
-
-    Returns:
-        str: AI response or error message
     """
     try:
         # Validate inputs
@@ -56,7 +51,7 @@ def query_gemini_ai(client, user_prompt):
 
         # Send request to Gemini API
         response = client.models.generate_content(
-            model="gemini-2.0-flash",  # Fast and recommended model
+            model="gemini-2.0-flash", 
             contents=user_prompt
         )
 

@@ -16,7 +16,7 @@ def initialize_groq_client():
     Handles missing API key errors.
     """
     try:
-        # Set API key from environment variable (ensure it's set in this context)
+        # Set API key from environment variable 
         os.environ["GROQ_API_KEY"] = "API_KEY"
         api_key = os.getenv("GROQ_API_KEY")
 
@@ -39,13 +39,6 @@ def initialize_groq_client():
 def query_groq_ai(client, user_prompt):
     """
     Sends a prompt to Groq API and returns the response.
-
-    Parameters:
-        client (Groq): Initialized Groq client
-        user_prompt (str): User input prompt
-
-    Returns:
-        str: AI response or error message
     """
     try:
         # Validate inputs
@@ -57,7 +50,7 @@ def query_groq_ai(client, user_prompt):
 
         # Send request to Groq API
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",  # Updated model name to a currently supported model
+            model="llama-3.1-8b-instant",  
             messages=[
                 {"role": "user", "content": user_prompt}
             ],

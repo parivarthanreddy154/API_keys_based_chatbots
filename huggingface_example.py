@@ -10,7 +10,6 @@
 import os
 from huggingface_hub import InferenceClient
 
-# 🔹 Set Hugging Face API Token (Direct method for Colab/local)
 # Replace with your actual token
 os.environ["HF_TOKEN"] = "api_key"
 

@@ -10,30 +10,29 @@
 import os
 import cohere
 
-# 🔹 Set API key (Direct method for Colab/local use)
 # Replace with your actual Cohere API key
-os.environ["COHERE_API_KEY"] = "your_api_key_here"
+os.environ["COHERE_API_KEY"] = "api_key"
 
 def initialize_cohere_client():
     """
     Initializes Cohere API client using API key.
     """
     try:
-        # 🔹 Retrieve API key from environment variable
+        # Retrieve API key from environment variable
         api_key = os.getenv("COHERE_API_KEY")
 
-        # 🔹 Check if API key exists
+        # Check if API key exists
         if not api_key:
             raise ValueError("API key not found. Set COHERE_API_KEY.")
 
-        # 🔹 Initialize Cohere client
+        # Initialize Cohere client
         # This client will be used to send requests to Cohere API
         client = cohere.Client(api_key)
 
         return client
 
     except Exception as error:
-        # 🔹 Handle initialization errors (missing key, invalid config)
+        # Handle initialization errors (missing key, invalid config)
         print(f"[ERROR] Initialization failed: {error}")
         return None
 
@@ -45,39 +44,31 @@ def initialize_cohere_client():
 def query_cohere_ai(client, user_prompt):
     """
     Sends a prompt to Cohere API and returns the response.
-
-    Parameters:
-        client (Cohere): Initialized Cohere client
-        user_prompt (str): User input prompt
-
-    Returns:
-        str: AI response or error message
     """
     try:
-        # 🔹 Validate client
+        # Validate client
         if client is None:
             return "Client not initialized."
 
-        # 🔹 Validate user input
+        # alidate user input
         if not user_prompt.strip():
             return "Prompt cannot be empty."
 
-        # 🔹 Send request to Cohere Chat API
-        # Using latest stable model
+        # Send request to Cohere Chat API
         response = client.chat(
             model="command-r-plus-08-2024",
             message=user_prompt
         )
 
-        # 🔹 Check if response is valid
+        # Check if response is valid
         if not response or not response.text:
             return "No response generated. Try again."
 
-        # 🔹 Return AI-generated text
+        # Return AI-generated text
         return response.text
 
     except Exception as error:
-        # 🔹 Handle API errors (network issues, invalid requests, etc.)
+        # Handle API errors (network issues, invalid requests, etc.)
         return f"[ERROR] Cohere API failed: {error}"
 
 
@@ -92,31 +83,31 @@ def main():
     """
     print("=== COHERE AI CHATBOT ===")
 
-    # 🔹 Initialize Cohere client
+    # Initialize Cohere client
     client = initialize_cohere_client()
 
-    # 🔹 Check if initialization was successful
+    # Check if initialization was successful
     if client is None:
         print("Exiting program due to initialization failure.")
         return
 
     try:
-        # 🔹 Take user input from console
+        # Take user input from console
         user_prompt = input("Enter your prompt: ")
 
-        # 🔹 Send input to query function
+        # Send input to query function
         response = query_cohere_ai(client, user_prompt)
 
-        # 🔹 Display AI response
+        # Display AI response
         print("\n=== AI RESPONSE ===")
         print(response)
 
     except KeyboardInterrupt:
-        # 🔹 Handle user manually stopping the program
+        # Handle user manually stopping the program
         print("\nProgram terminated by user.")
 
     except Exception as error:
-        # 🔹 Catch any unexpected runtime errors
+        # Catch any unexpected runtime errors
         print(f"[ERROR] Unexpected error: {error}")
 
 
@@ -124,6 +115,6 @@ def main():
 # ENTRY POINT
 # =========================
 
-# 🔹 Ensures the script runs only when executed directly
+# Ensures the script runs only when executed directly
 if __name__ == "__main__":
     main()

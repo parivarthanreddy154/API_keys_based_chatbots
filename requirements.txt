@@ -1,10 +1,10 @@
-# Core HTTP requests (used in Ollama / general APIs)
+# Core HTTP requests 
 requests
 
 # Groq API client
 groq
 
-# Google Gemini (NEW SDK)
+# Google Gemini 
 google-genai
 
 # Cohere API
