@@ -1,0 +1,17 @@
+# Core HTTP requests (used in Ollama / general APIs)
+requests
+
+# Groq API client
+groq
+
+# Google Gemini (NEW SDK)
+google-genai
+
+# Cohere API
+cohere
+
+# Hugging Face Inference
+huggingface_hub
+
+# Streamlit (for UI)
+streamlit
